@@ -13,7 +13,7 @@ Business Intelligence (IT-BUI1-A26), VIA University College. This repository con
 | `PowerBI/WWI_SALES_RELATIONAL` | Power BI Report 1 – relational model (Import from WideWorldImportersDW): *Sales Performance Overview* |
 | `PowerBI/WWI_SALES_TABULAR` | Power BI Report 2 – live connection to the Tabular model: *Sales Growth & Profitability* and *Sales Mix & Margin Target* |
 | `Excel/WWI_Sales_Excel.xlsx` | PivotTables, PivotCharts, KPIs, calculation group, slicer, timeline and dashboard sheet connected live to the Tabular model |
-| `AI_Chat_Logs/` | GitHub Copilot logs (VS Code Agent mode + Power BI MCP): 3 sessions, 29 prompts, as PDF, Markdown and JSON |
+| `AI_Chat_Logs/Sales_Copilot_MCP_Log.json` | GitHub Copilot log (VS Code Agent mode + Power BI MCP): 3 sessions, 29 prompts |
 
 ## How to run
 
