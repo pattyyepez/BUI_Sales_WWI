@@ -1,0 +1,545 @@
+{
+  "name": "WWI_Sales_Transactional",
+  "compatibilityLevel": 1600,
+  "model": {
+    "culture": "en-US",
+    "discourageImplicitMeasures": true,
+    "dataSources": [
+      {
+        "type": "structured",
+        "name": "SQL/localhost\\SSAS2022;WideWorldImporters",
+        "connectionDetails": {
+          "protocol": "tds",
+          "address": {
+            "server": "localhost\\SSAS2022",
+            "database": "WideWorldImporters"
+          },
+          "authentication": null,
+          "query": null
+        },
+        "credential": {
+          "AuthenticationKind": "ServiceAccount",
+          "kind": "SQL",
+          "path": "localhost\\SSAS2022;WideWorldImporters",
+          "EncryptConnection": false
+        }
+      }
+    ],
+    "tables": [
+      {
+        "name": "Invoice Lines",
+        "columns": [
+          {
+            "name": "Invoice Line ID",
+            "dataType": "int64",
+            "sourceColumn": "Invoice Line ID",
+            "isHidden": true,
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Invoice ID",
+            "dataType": "int64",
+            "sourceColumn": "Invoice ID",
+            "isHidden": true,
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Stock Item ID",
+            "dataType": "int64",
+            "sourceColumn": "Stock Item ID",
+            "isHidden": true,
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Quantity",
+            "dataType": "int64",
+            "sourceColumn": "Quantity",
+            "isHidden": true,
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Unit Price",
+            "dataType": "double",
+            "sourceColumn": "Unit Price",
+            "isHidden": true,
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Tax Amount",
+            "dataType": "double",
+            "sourceColumn": "Tax Amount",
+            "isHidden": true,
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Line Profit",
+            "dataType": "double",
+            "sourceColumn": "Line Profit",
+            "isHidden": true,
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Extended Price",
+            "dataType": "double",
+            "sourceColumn": "Extended Price",
+            "isHidden": true,
+            "summarizeBy": "none"
+          },
+          {
+            "type": "calculated",
+            "name": "Line Total Excl Tax",
+            "dataType": "double",
+            "isDataTypeInferred": true,
+            "isHidden": true,
+            "expression": "'Invoice Lines'[Extended Price] - 'Invoice Lines'[Tax Amount]",
+            "description": "Calculated column: Extended Price minus Tax Amount = sales excluding tax (same definition as the data warehouse)."
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Invoice Lines",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/localhost\\SSAS2022;WideWorldImporters\",",
+                "    Sales_InvoiceLines = Source{[Schema=\"Sales\",Item=\"InvoiceLines\"]}[Data],",
+                "    #\"Removed Other Columns\" = Table.SelectColumns(Sales_InvoiceLines, {\"InvoiceLineID\", \"InvoiceID\", \"StockItemID\", \"Quantity\", \"UnitPrice\", \"TaxAmount\", \"LineProfit\", \"ExtendedPrice\"}),",
+                "    #\"Renamed Columns\" = Table.RenameColumns(#\"Removed Other Columns\", {{\"InvoiceLineID\", \"Invoice Line ID\"}, {\"InvoiceID\", \"Invoice ID\"}, {\"StockItemID\", \"Stock Item ID\"}, {\"Quantity\", \"Quantity\"}, {\"UnitPrice\", \"Unit Price\"}, {\"TaxAmount\", \"Tax Amount\"}, {\"LineProfit\", \"Line Profit\"}, {\"ExtendedPrice\", \"Extended Price\"}})",
+                "in",
+                "    #\"Renamed Columns\""
+              ]
+            }
+          }
+        ],
+        "description": "Sales.InvoiceLines (OLTP): one row per invoice line.",
+        "measures": [
+          {
+            "name": "Total Sales Amount",
+            "expression": "SUM('Invoice Lines'[Line Total Excl Tax])",
+            "formatString": "\\$#,0;(\\$#,0);\\$#,0",
+            "description": "Sales excluding tax (should equal the data warehouse model)."
+          },
+          {
+            "name": "Total Profit",
+            "expression": "SUM('Invoice Lines'[Line Profit])",
+            "formatString": "\\$#,0;(\\$#,0);\\$#,0"
+          },
+          {
+            "name": "Margin %",
+            "expression": "DIVIDE([Total Profit], [Total Sales Amount])",
+            "formatString": "0.00 %;-0.00 %;0.00 %"
+          },
+          {
+            "name": "Total Quantity",
+            "expression": "SUM('Invoice Lines'[Quantity])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Invoice Count",
+            "expression": "DISTINCTCOUNT('Invoice Lines'[Invoice ID])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Sales YTD",
+            "expression": "TOTALYTD([Total Sales Amount], 'Date'[Date])",
+            "formatString": "\\$#,0;(\\$#,0);\\$#,0"
+          },
+          {
+            "name": "Sales PY",
+            "expression": "CALCULATE([Total Sales Amount], SAMEPERIODLASTYEAR('Date'[Date]))",
+            "formatString": "\\$#,0;(\\$#,0);\\$#,0"
+          }
+        ]
+      },
+      {
+        "name": "Invoices",
+        "columns": [
+          {
+            "name": "Invoice ID",
+            "dataType": "int64",
+            "sourceColumn": "Invoice ID",
+            "isHidden": true,
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Customer ID",
+            "dataType": "int64",
+            "sourceColumn": "Customer ID",
+            "isHidden": true,
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Salesperson ID",
+            "dataType": "int64",
+            "sourceColumn": "Salesperson ID",
+            "isHidden": true,
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Invoice Date",
+            "dataType": "dateTime",
+            "sourceColumn": "Invoice Date"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Invoices",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/localhost\\SSAS2022;WideWorldImporters\",",
+                "    Sales_Invoices = Source{[Schema=\"Sales\",Item=\"Invoices\"]}[Data],",
+                "    #\"Removed Other Columns\" = Table.SelectColumns(Sales_Invoices, {\"InvoiceID\", \"CustomerID\", \"SalespersonPersonID\", \"InvoiceDate\"}),",
+                "    #\"Renamed Columns\" = Table.RenameColumns(#\"Removed Other Columns\", {{\"InvoiceID\", \"Invoice ID\"}, {\"CustomerID\", \"Customer ID\"}, {\"SalespersonPersonID\", \"Salesperson ID\"}, {\"InvoiceDate\", \"Invoice Date\"}})",
+                "in",
+                "    #\"Renamed Columns\""
+              ]
+            }
+          }
+        ],
+        "description": "Sales.Invoices (OLTP): invoice header."
+      },
+      {
+        "name": "Customers",
+        "columns": [
+          {
+            "name": "Customer ID",
+            "dataType": "int64",
+            "sourceColumn": "Customer ID",
+            "isHidden": true,
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Customer",
+            "dataType": "string",
+            "sourceColumn": "Customer"
+          },
+          {
+            "name": "Customer Category ID",
+            "dataType": "int64",
+            "sourceColumn": "Customer Category ID",
+            "isHidden": true,
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Buying Group ID",
+            "dataType": "int64",
+            "sourceColumn": "Buying Group ID",
+            "isHidden": true,
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Customers",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/localhost\\SSAS2022;WideWorldImporters\",",
+                "    Sales_Customers = Source{[Schema=\"Sales\",Item=\"Customers\"]}[Data],",
+                "    #\"Removed Other Columns\" = Table.SelectColumns(Sales_Customers, {\"CustomerID\", \"CustomerName\", \"CustomerCategoryID\", \"BuyingGroupID\"}),",
+                "    #\"Renamed Columns\" = Table.RenameColumns(#\"Removed Other Columns\", {{\"CustomerID\", \"Customer ID\"}, {\"CustomerName\", \"Customer\"}, {\"CustomerCategoryID\", \"Customer Category ID\"}, {\"BuyingGroupID\", \"Buying Group ID\"}})",
+                "in",
+                "    #\"Renamed Columns\""
+              ]
+            }
+          }
+        ],
+        "description": "Sales.Customers (OLTP). Row-level security in the source: the SSAS account is member of the territory roles."
+      },
+      {
+        "name": "Customer Categories",
+        "columns": [
+          {
+            "name": "Customer Category ID",
+            "dataType": "int64",
+            "sourceColumn": "Customer Category ID",
+            "isHidden": true,
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Customer Category",
+            "dataType": "string",
+            "sourceColumn": "Customer Category"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Customer Categories",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/localhost\\SSAS2022;WideWorldImporters\",",
+                "    Sales_CustomerCategories = Source{[Schema=\"Sales\",Item=\"CustomerCategories\"]}[Data],",
+                "    #\"Removed Other Columns\" = Table.SelectColumns(Sales_CustomerCategories, {\"CustomerCategoryID\", \"CustomerCategoryName\"}),",
+                "    #\"Renamed Columns\" = Table.RenameColumns(#\"Removed Other Columns\", {{\"CustomerCategoryID\", \"Customer Category ID\"}, {\"CustomerCategoryName\", \"Customer Category\"}})",
+                "in",
+                "    #\"Renamed Columns\""
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Buying Groups",
+        "columns": [
+          {
+            "name": "Buying Group ID",
+            "dataType": "int64",
+            "sourceColumn": "Buying Group ID",
+            "isHidden": true,
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Buying Group",
+            "dataType": "string",
+            "sourceColumn": "Buying Group"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Buying Groups",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/localhost\\SSAS2022;WideWorldImporters\",",
+                "    Sales_BuyingGroups = Source{[Schema=\"Sales\",Item=\"BuyingGroups\"]}[Data],",
+                "    #\"Removed Other Columns\" = Table.SelectColumns(Sales_BuyingGroups, {\"BuyingGroupID\", \"BuyingGroupName\"}),",
+                "    #\"Renamed Columns\" = Table.RenameColumns(#\"Removed Other Columns\", {{\"BuyingGroupID\", \"Buying Group ID\"}, {\"BuyingGroupName\", \"Buying Group\"}})",
+                "in",
+                "    #\"Renamed Columns\""
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Stock Items",
+        "columns": [
+          {
+            "name": "Stock Item ID",
+            "dataType": "int64",
+            "sourceColumn": "Stock Item ID",
+            "isHidden": true,
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Stock Item",
+            "dataType": "string",
+            "sourceColumn": "Stock Item"
+          },
+          {
+            "name": "Brand",
+            "dataType": "string",
+            "sourceColumn": "Brand"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Stock Items",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/localhost\\SSAS2022;WideWorldImporters\",",
+                "    Warehouse_StockItems = Source{[Schema=\"Warehouse\",Item=\"StockItems\"]}[Data],",
+                "    #\"Removed Other Columns\" = Table.SelectColumns(Warehouse_StockItems, {\"StockItemID\", \"StockItemName\", \"Brand\"}),",
+                "    #\"Renamed Columns\" = Table.RenameColumns(#\"Removed Other Columns\", {{\"StockItemID\", \"Stock Item ID\"}, {\"StockItemName\", \"Stock Item\"}, {\"Brand\", \"Brand\"}})",
+                "in",
+                "    #\"Renamed Columns\""
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Salespeople",
+        "columns": [
+          {
+            "name": "Salesperson ID",
+            "dataType": "int64",
+            "sourceColumn": "Salesperson ID",
+            "isHidden": true,
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Salesperson",
+            "dataType": "string",
+            "sourceColumn": "Salesperson"
+          },
+          {
+            "name": "Is Salesperson",
+            "dataType": "boolean",
+            "sourceColumn": "Is Salesperson",
+            "isHidden": true
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Salespeople",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/localhost\\SSAS2022;WideWorldImporters\",",
+                "    Application_People = Source{[Schema=\"Application\",Item=\"People\"]}[Data],",
+                "    #\"Removed Other Columns\" = Table.SelectColumns(Application_People, {\"PersonID\", \"FullName\", \"IsSalesperson\"}),",
+                "    #\"Filtered Rows\" = Table.SelectRows(#\"Removed Other Columns\", each [IsSalesperson] = true),",
+                "    #\"Renamed Columns\" = Table.RenameColumns(#\"Filtered Rows\", {{\"PersonID\", \"Salesperson ID\"}, {\"FullName\", \"Salesperson\"}, {\"IsSalesperson\", \"Is Salesperson\"}})",
+                "in",
+                "    #\"Renamed Columns\""
+              ]
+            }
+          }
+        ],
+        "description": "Application.People filtered in Power Query to salespeople only."
+      },
+      {
+        "name": "Date",
+        "dataCategory": "Time",
+        "description": "Calculated table: calendar built with CALENDAR, because the transactional database has no date dimension.",
+        "columns": [
+          {
+            "type": "calculatedTableColumn",
+            "name": "Date",
+            "dataType": "dateTime",
+            "isNameInferred": false,
+            "isDataTypeInferred": true,
+            "sourceColumn": "[Date]",
+            "isKey": true,
+            "formatString": "yyyy-mm-dd"
+          },
+          {
+            "type": "calculatedTableColumn",
+            "name": "Year",
+            "dataType": "int64",
+            "isNameInferred": false,
+            "isDataTypeInferred": true,
+            "sourceColumn": "[Year]",
+            "summarizeBy": "none"
+          },
+          {
+            "type": "calculatedTableColumn",
+            "name": "Month Number",
+            "dataType": "int64",
+            "isNameInferred": false,
+            "isDataTypeInferred": true,
+            "sourceColumn": "[Month Number]",
+            "isHidden": true,
+            "summarizeBy": "none"
+          },
+          {
+            "type": "calculatedTableColumn",
+            "name": "Month",
+            "dataType": "string",
+            "isNameInferred": false,
+            "isDataTypeInferred": true,
+            "sourceColumn": "[Month]",
+            "sortByColumn": "Month Number"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Date",
+            "source": {
+              "type": "calculated",
+              "expression": "ADDCOLUMNS(CALENDAR(DATE(2013, 1, 1), DATE(2016, 12, 31)), \"Year\", YEAR([Date]), \"Month Number\", MONTH([Date]), \"Month\", FORMAT([Date], \"mmm\"))"
+            }
+          }
+        ],
+        "hierarchies": [
+          {
+            "name": "Calendar",
+            "levels": [
+              {
+                "name": "Year",
+                "ordinal": 0,
+                "column": "Year"
+              },
+              {
+                "name": "Month",
+                "ordinal": 1,
+                "column": "Month"
+              },
+              {
+                "name": "Date",
+                "ordinal": 2,
+                "column": "Date"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "Invoice Lines_Invoice ID_Invoices",
+        "fromTable": "Invoice Lines",
+        "fromColumn": "Invoice ID",
+        "toTable": "Invoices",
+        "toColumn": "Invoice ID"
+      },
+      {
+        "name": "Invoice Lines_Stock Item ID_Stock Items",
+        "fromTable": "Invoice Lines",
+        "fromColumn": "Stock Item ID",
+        "toTable": "Stock Items",
+        "toColumn": "Stock Item ID"
+      },
+      {
+        "name": "Invoices_Customer ID_Customers",
+        "fromTable": "Invoices",
+        "fromColumn": "Customer ID",
+        "toTable": "Customers",
+        "toColumn": "Customer ID"
+      },
+      {
+        "name": "Invoices_Salesperson ID_Salespeople",
+        "fromTable": "Invoices",
+        "fromColumn": "Salesperson ID",
+        "toTable": "Salespeople",
+        "toColumn": "Salesperson ID"
+      },
+      {
+        "name": "Invoices_Invoice Date_Date",
+        "fromTable": "Invoices",
+        "fromColumn": "Invoice Date",
+        "toTable": "Date",
+        "toColumn": "Date"
+      },
+      {
+        "name": "Customers_Customer Category ID_Customer Categories",
+        "fromTable": "Customers",
+        "fromColumn": "Customer Category ID",
+        "toTable": "Customer Categories",
+        "toColumn": "Customer Category ID"
+      },
+      {
+        "name": "Customers_Buying Group ID_Buying Groups",
+        "fromTable": "Customers",
+        "fromColumn": "Buying Group ID",
+        "toTable": "Buying Groups",
+        "toColumn": "Buying Group ID"
+      }
+    ],
+    "annotations": [
+      {
+        "name": "ClientCompatibilityLevel",
+        "value": "600"
+      }
+    ]
+  },
+  "id": "SemanticModel"
+}

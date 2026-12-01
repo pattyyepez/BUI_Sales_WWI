@@ -1,0 +1,44 @@
+relationship d511d765-6302-4659-b624-dd673ef7b169
+	fromColumn: Sale.'City Key'
+	toColumn: City.'City Key'
+
+	annotation PBI_IsFromSource = FS
+
+relationship f98d1bf6-2f42-4311-9629-b270f61d3d0f
+	isActive: false
+	fromColumn: Sale.'Delivery Date Key'
+	toColumn: Date.Date
+
+	annotation PBI_IsFromSource = FS
+
+relationship 5d3df4b2-85d4-4cae-8b5a-13bb9a4c333f
+	fromColumn: Sale.'Invoice Date Key'
+	toColumn: Date.Date
+
+	annotation PBI_IsFromSource = FS
+
+relationship 4629c70b-5e20-4d54-b10b-eb546e3f865f
+	isActive: false
+	fromColumn: Sale.'Bill To Customer Key'
+	toColumn: Customer.'Customer Key'
+
+	annotation PBI_IsFromSource = FS
+
+relationship 31997682-fe42-4ece-9d47-98f82dff0c61
+	fromColumn: Sale.'Customer Key'
+	toColumn: Customer.'Customer Key'
+
+	annotation PBI_IsFromSource = FS
+
+relationship 8a603508-fbe7-4975-b1cc-24097b4d6276
+	fromColumn: Sale.'Salesperson Key'
+	toColumn: Employee.'Employee Key'
+
+	annotation PBI_IsFromSource = FS
+
+relationship 2e385105-5647-4000-b429-9ea01e79ed9b
+	fromColumn: Sale.'Stock Item Key'
+	toColumn: 'Stock Item'.'Stock Item Key'
+
+	annotation PBI_IsFromSource = FS
+

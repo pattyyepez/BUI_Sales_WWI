@@ -1,0 +1,5 @@
+{
+  "version": "2.0",
+  "connectionString": "Data Source=localhost\\SSASTAB2022;Initial Catalog=WWI_Sales_Project;Cube=Model",
+  "connectionType": "analysisServicesDatabaseLive"
+}

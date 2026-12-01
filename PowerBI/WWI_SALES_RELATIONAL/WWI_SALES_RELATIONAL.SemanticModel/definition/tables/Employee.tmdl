@@ -1,0 +1,89 @@
+table Employee
+	lineageTag: d985ca4e-8684-43e7-b978-9728286667b9
+
+	column 'Employee Key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: a597683d-8e78-4a06-a5b4-2bc4033f40b3
+		summarizeBy: none
+		sourceColumn: Employee Key
+
+		annotation SummarizationSetBy = User
+
+	column 'WWI Employee ID'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 43acbffd-e1c0-47c5-b397-cac07809621d
+		summarizeBy: none
+		sourceColumn: WWI Employee ID
+
+		annotation SummarizationSetBy = User
+
+	column Employee
+		dataType: string
+		lineageTag: 53aa6b6d-c1ed-4dc2-84ad-6d674f8270a3
+		summarizeBy: none
+		sourceColumn: Employee
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Preferred Name'
+		dataType: string
+		lineageTag: 5b6418c8-335e-42c3-ac8c-955360c7c140
+		summarizeBy: none
+		sourceColumn: Preferred Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Is Salesperson'
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 29730695-ffd2-4084-9b9b-ca297369529a
+		summarizeBy: none
+		sourceColumn: Is Salesperson
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Valid From'
+		dataType: dateTime
+		isHidden
+		formatString: General Date
+		lineageTag: 0beae063-1a03-4133-a0c5-c5fa0e5215eb
+		summarizeBy: none
+		sourceColumn: Valid From
+
+		annotation SummarizationSetBy = User
+
+	column 'Valid To'
+		dataType: dateTime
+		isHidden
+		formatString: General Date
+		lineageTag: 8f03a93e-db86-42b9-953a-5357b6888fe0
+		summarizeBy: none
+		sourceColumn: Valid To
+
+		annotation SummarizationSetBy = User
+
+	column 'Lineage Key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: f91258c2-f0e3-4063-a0be-612f48db3053
+		summarizeBy: none
+		sourceColumn: Lineage Key
+
+		annotation SummarizationSetBy = User
+
+	partition Employee = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("localhost\SSAS2022", "WideWorldImportersDW"),
+				    Dimension_Employee = Source{[Schema="Dimension",Item="Employee"]}[Data]
+				in
+				    Dimension_Employee
+
+	annotation PBI_ResultType = Table
+

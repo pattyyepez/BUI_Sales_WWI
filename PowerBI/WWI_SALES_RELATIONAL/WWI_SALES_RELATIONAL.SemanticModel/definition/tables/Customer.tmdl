@@ -1,0 +1,127 @@
+table Customer
+	lineageTag: 8ceb4302-3e9d-4664-a6b9-ab7d90fd0d73
+
+	column 'Customer Key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 7159c56b-d2a6-461f-a01e-a56c8f34fa8e
+		summarizeBy: none
+		sourceColumn: Customer Key
+
+		annotation SummarizationSetBy = User
+
+	column 'WWI Customer ID'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 79f1562c-dca3-4551-b776-bac36a667dd0
+		summarizeBy: none
+		sourceColumn: WWI Customer ID
+
+		annotation SummarizationSetBy = User
+
+	column Customer
+		dataType: string
+		lineageTag: 54bfe0de-4843-450c-8fba-70c51ec72bfc
+		summarizeBy: none
+		sourceColumn: Customer
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Bill To Customer'
+		dataType: string
+		lineageTag: 4418be83-a0a6-4ff5-a1be-2f22c946cb90
+		summarizeBy: none
+		sourceColumn: Bill To Customer
+
+		annotation SummarizationSetBy = Automatic
+
+	column Category
+		dataType: string
+		lineageTag: 4bada135-97ff-4130-be3a-54069a029675
+		summarizeBy: none
+		sourceColumn: Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Buying Group'
+		dataType: string
+		lineageTag: 38bdda54-6ede-4869-a4f3-064882ce909e
+		summarizeBy: none
+		sourceColumn: Buying Group
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Primary Contact'
+		dataType: string
+		lineageTag: 765f3c64-a19d-4898-aa26-7bf6e1eeeec4
+		summarizeBy: none
+		sourceColumn: Primary Contact
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Postal Code'
+		dataType: string
+		lineageTag: dd0738ae-dac6-4393-ae6a-4f673283fbea
+		summarizeBy: none
+		sourceColumn: Postal Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Valid From'
+		dataType: dateTime
+		isHidden
+		formatString: General Date
+		lineageTag: 4bcea1f1-d8eb-401a-970c-72abe46402fb
+		summarizeBy: none
+		sourceColumn: Valid From
+
+		annotation SummarizationSetBy = User
+
+	column 'Valid To'
+		dataType: dateTime
+		isHidden
+		formatString: General Date
+		lineageTag: c721a0a0-d253-47fa-8871-2f60fbb71408
+		summarizeBy: none
+		sourceColumn: Valid To
+
+		annotation SummarizationSetBy = User
+
+	column 'Lineage Key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: f9176238-9e19-4dcb-ab9b-d6a7f95f8ff0
+		summarizeBy: none
+		sourceColumn: Lineage Key
+
+		annotation SummarizationSetBy = User
+
+	hierarchy 'Customer Segment'
+		lineageTag: 812597d3-7f80-47d8-a193-04c19e0153fa
+
+		level Category
+			lineageTag: 6a2c2711-c8a6-417d-81fd-63351e6befa4
+			column: Category
+
+		level 'Buying Group'
+			lineageTag: b4b0fc0e-2981-4a6e-bb89-976bbfbe1c63
+			column: 'Buying Group'
+
+		level Customer
+			lineageTag: ac33fb29-f37a-476b-89ad-1d02a8b9739b
+			column: Customer
+
+	partition Customer = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("localhost\SSAS2022", "WideWorldImportersDW"),
+				    Dimension_Customer = Source{[Schema="Dimension",Item="Customer"]}[Data]
+				in
+				    Dimension_Customer
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,63 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/reportExtension/1.0.0/schema.json",
+  "name": "extension",
+  "entities": [
+    {
+      "name": "Sale",
+      "measures": [
+        {
+          "name": "Margin Status Color",
+          "dataType": "Text",
+          "expression": "SWITCH(TRUE(), ISBLANK([Margin %]), BLANK(), [Margin %] < 0.36, \"#C0392B\", [Margin %] < 0.45, \"#D68910\", \"#168B91\")",
+          "references": {
+            "measures": [
+              {
+                "entity": "Sale",
+                "name": "Margin %"
+              }
+            ]
+          }
+        },
+        {
+          "name": "Growth Status Color",
+          "dataType": "Text",
+          "expression": "SWITCH(TRUE(), ISBLANK([Sales YoY %]), BLANK(), [Sales YoY %] < 0.05, \"#C0392B\", [Sales YoY %] < 0.10, \"#D68910\", \"#168B91\")",
+          "references": {
+            "measures": [
+              {
+                "entity": "Sale",
+                "name": "Sales YoY %"
+              }
+            ]
+          }
+        },
+        {
+          "name": "YTD Growth Status Color",
+          "dataType": "Text",
+          "expression": "SWITCH(TRUE(), ISBLANK([Sales YTD YoY %]), BLANK(), [Sales YTD YoY %] < 0.05, \"#C0392B\", [Sales YTD YoY %] < 0.10, \"#D68910\", \"#168B91\")",
+          "references": {
+            "measures": [
+              {
+                "entity": "Sale",
+                "name": "Sales YTD YoY %"
+              }
+            ]
+          }
+        },
+        {
+          "name": "YTD Margin Status Color",
+          "dataType": "Text",
+          "expression": "SWITCH(TRUE(), ISBLANK([Margin YTD %]), BLANK(), [Margin YTD %] < 0.36, \"#C0392B\", [Margin YTD %] < 0.45, \"#D68910\", \"#168B91\")",
+          "references": {
+            "measures": [
+              {
+                "entity": "Sale",
+                "name": "Margin YTD %"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

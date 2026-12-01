@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "WWI_SALES_TABULAR"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "bc7ab045-31f8-4487-a0da-ea6c9131cd9f"
+  }
+}

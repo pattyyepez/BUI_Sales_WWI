@@ -1,0 +1,198 @@
+table 'Stock Item'
+	lineageTag: c5cffeaf-43c6-4679-9e75-b054f2f5562a
+
+	column 'Stock Item Key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 4b47ff99-747b-45fc-8716-30b5e6b60aff
+		summarizeBy: none
+		sourceColumn: Stock Item Key
+
+		annotation SummarizationSetBy = User
+
+	column 'WWI Stock Item ID'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 8d7f2462-59aa-4edc-9323-82729a4417ba
+		summarizeBy: none
+		sourceColumn: WWI Stock Item ID
+
+		annotation SummarizationSetBy = User
+
+	column 'Stock Item'
+		dataType: string
+		lineageTag: c1fae23c-c510-4d2e-9e2a-ee840871c85f
+		summarizeBy: none
+		sourceColumn: Stock Item
+
+		annotation SummarizationSetBy = Automatic
+
+	column Color
+		dataType: string
+		lineageTag: 8d5273f9-483d-4076-80e6-f119bc99d9ab
+		summarizeBy: none
+		sourceColumn: Color
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Selling Package'
+		dataType: string
+		lineageTag: 2c751f76-a4a1-44a4-8c59-b81627001ee1
+		summarizeBy: none
+		sourceColumn: Selling Package
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Buying Package'
+		dataType: string
+		lineageTag: a0a3e5de-c7db-4c7e-adee-44247b79342e
+		summarizeBy: none
+		sourceColumn: Buying Package
+
+		annotation SummarizationSetBy = Automatic
+
+	column Brand
+		dataType: string
+		lineageTag: 50ae9a5a-b20b-4590-8583-050178b76ea5
+		summarizeBy: none
+		sourceColumn: Brand
+
+		annotation SummarizationSetBy = Automatic
+
+	column Size
+		dataType: string
+		lineageTag: 982caceb-c4b2-42f2-b1c5-bec0f4ceee81
+		summarizeBy: none
+		sourceColumn: Size
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Lead Time Days'
+		dataType: int64
+		formatString: 0
+		lineageTag: 212d8efd-0c09-4047-b163-1a354b565623
+		summarizeBy: none
+		sourceColumn: Lead Time Days
+
+		annotation SummarizationSetBy = User
+
+	column 'Quantity Per Outer'
+		dataType: int64
+		formatString: 0
+		lineageTag: c8ce76e8-e482-4fd6-810d-784b0e36d27e
+		summarizeBy: none
+		sourceColumn: Quantity Per Outer
+
+		annotation SummarizationSetBy = User
+
+	column 'Is Chiller Stock'
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 2d3134b5-3ed7-4450-9261-ab49042daf7c
+		summarizeBy: none
+		sourceColumn: Is Chiller Stock
+
+		annotation SummarizationSetBy = Automatic
+
+	column Barcode
+		dataType: string
+		lineageTag: 247b184f-33a4-46c0-a5bd-0b5acc9e005f
+		summarizeBy: none
+		sourceColumn: Barcode
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Tax Rate'
+		dataType: double
+		lineageTag: 1eed47b4-d021-4876-8ae9-6a4bf01a9791
+		summarizeBy: none
+		sourceColumn: Tax Rate
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Unit Price'
+		dataType: double
+		lineageTag: 7fe27677-ccc1-4419-a964-5e4785be9192
+		summarizeBy: none
+		sourceColumn: Unit Price
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Recommended Retail Price'
+		dataType: double
+		lineageTag: 8802fe40-8927-4a72-b78f-8986e90e8a89
+		summarizeBy: none
+		sourceColumn: Recommended Retail Price
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Typical Weight Per Unit'
+		dataType: double
+		lineageTag: 88b91dc8-7800-46f7-8d2f-96d43f4db040
+		summarizeBy: none
+		sourceColumn: Typical Weight Per Unit
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Valid From'
+		dataType: dateTime
+		isHidden
+		formatString: General Date
+		lineageTag: e07dd695-dde9-4c86-8fcf-c575018fafca
+		summarizeBy: none
+		sourceColumn: Valid From
+
+		annotation SummarizationSetBy = User
+
+	column 'Valid To'
+		dataType: dateTime
+		isHidden
+		formatString: General Date
+		lineageTag: 4795e0fa-ae09-4b47-8f08-51895e9b8778
+		summarizeBy: none
+		sourceColumn: Valid To
+
+		annotation SummarizationSetBy = User
+
+	column 'Lineage Key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 8c197365-3ca1-4ee5-a705-b6fa8506bc44
+		summarizeBy: none
+		sourceColumn: Lineage Key
+
+		annotation SummarizationSetBy = User
+
+	hierarchy Product
+		lineageTag: ba4ddab0-b27e-49b6-b1cb-3f5bf355b091
+
+		level Brand
+			lineageTag: 11c6fcd3-6d45-450d-9624-bce00e749492
+			column: Brand
+
+		level 'Stock Item'
+			lineageTag: 1e1a7640-9ff4-4de1-a9e9-484796c3fff1
+			column: 'Stock Item'
+
+	partition 'Stock Item' = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("localhost\SSAS2022", "WideWorldImportersDW"),
+				    #"Dimension_Stock Item" = Source{[Schema="Dimension",Item="Stock Item"]}[Data]
+				in
+				    #"Dimension_Stock Item"
+
+	annotation PBI_ResultType = Table
+

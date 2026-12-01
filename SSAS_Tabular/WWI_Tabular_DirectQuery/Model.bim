@@ -1,0 +1,492 @@
+{
+  "name": "WWI_Sales_DirectQuery",
+  "compatibilityLevel": 1600,
+  "model": {
+    "culture": "en-US",
+    "defaultMode": "directQuery",
+    "discourageImplicitMeasures": true,
+    "dataSources": [
+      {
+        "name": "SqlServer localhostSSAS2022 WideWorldImportersDW",
+        "connectionString": "Provider=MSOLEDBSQL;Data Source=localhost\\SSAS2022;Initial Catalog=WideWorldImportersDW;Integrated Security=SSPI;Persist Security Info=false",
+        "impersonationMode": "impersonateServiceAccount"
+      }
+    ],
+    "tables": [
+      {
+        "name": "Sales",
+        "columns": [
+          {
+            "name": "Sale Key",
+            "dataType": "int64",
+            "sourceColumn": "Sale Key",
+            "isHidden": true,
+            "summarizeBy": "none"
+          },
+          {
+            "name": "City Key",
+            "dataType": "int64",
+            "sourceColumn": "City Key",
+            "isHidden": true,
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Customer Key",
+            "dataType": "int64",
+            "sourceColumn": "Customer Key",
+            "isHidden": true,
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Stock Item Key",
+            "dataType": "int64",
+            "sourceColumn": "Stock Item Key",
+            "isHidden": true,
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Invoice Date Key",
+            "dataType": "dateTime",
+            "sourceColumn": "Invoice Date Key",
+            "isHidden": true
+          },
+          {
+            "name": "Delivery Date Key",
+            "dataType": "dateTime",
+            "sourceColumn": "Delivery Date Key",
+            "isHidden": true
+          },
+          {
+            "name": "Salesperson Key",
+            "dataType": "int64",
+            "sourceColumn": "Salesperson Key",
+            "isHidden": true,
+            "summarizeBy": "none"
+          },
+          {
+            "name": "WWI Invoice ID",
+            "dataType": "int64",
+            "sourceColumn": "WWI Invoice ID",
+            "isHidden": true,
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Quantity",
+            "dataType": "int64",
+            "sourceColumn": "Quantity",
+            "isHidden": true
+          },
+          {
+            "name": "Unit Price",
+            "dataType": "decimal",
+            "sourceColumn": "Unit Price",
+            "isHidden": true
+          },
+          {
+            "name": "Total Excluding Tax",
+            "dataType": "decimal",
+            "sourceColumn": "Total Excluding Tax",
+            "isHidden": true
+          },
+          {
+            "name": "Tax Amount",
+            "dataType": "decimal",
+            "sourceColumn": "Tax Amount",
+            "isHidden": true
+          },
+          {
+            "name": "Profit",
+            "dataType": "decimal",
+            "sourceColumn": "Profit",
+            "isHidden": true
+          },
+          {
+            "name": "Total Including Tax",
+            "dataType": "decimal",
+            "sourceColumn": "Total Including Tax",
+            "isHidden": true
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Sales",
+            "mode": "directQuery",
+            "dataView": "full",
+            "source": {
+              "type": "query",
+              "dataSource": "SqlServer localhostSSAS2022 WideWorldImportersDW",
+              "query": "SELECT [Sale Key], [City Key], [Customer Key], [Stock Item Key], [Invoice Date Key], [Delivery Date Key], [Salesperson Key], [WWI Invoice ID], [Quantity], [Unit Price], [Total Excluding Tax], [Tax Amount], [Profit], [Total Including Tax] FROM [Cube].[Sales]"
+            }
+          },
+          {
+            "name": "Sales - Sample",
+            "mode": "import",
+            "dataView": "sample",
+            "source": {
+              "type": "query",
+              "dataSource": "SqlServer localhostSSAS2022 WideWorldImportersDW",
+              "query": "SELECT TOP (10000) [Sale Key], [City Key], [Customer Key], [Stock Item Key], [Invoice Date Key], [Delivery Date Key], [Salesperson Key], [WWI Invoice ID], [Quantity], [Unit Price], [Total Excluding Tax], [Tax Amount], [Profit], [Total Including Tax] FROM [Cube].[Sales]"
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Total Sales Amount",
+            "expression": "SUM('Sales'[Total Excluding Tax])",
+            "formatString": "\\$#,0;(\\$#,0);\\$#,0",
+            "description": "Translated to SUM in SQL at query time."
+          },
+          {
+            "name": "Total Profit",
+            "expression": "SUM('Sales'[Profit])",
+            "formatString": "\\$#,0;(\\$#,0);\\$#,0"
+          },
+          {
+            "name": "Margin %",
+            "expression": "DIVIDE([Total Profit], [Total Sales Amount])",
+            "formatString": "0.00 %;-0.00 %;0.00 %"
+          },
+          {
+            "name": "Total Quantity",
+            "expression": "SUM('Sales'[Quantity])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Invoice Count",
+            "expression": "DISTINCTCOUNT('Sales'[WWI Invoice ID])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Sales YTD",
+            "expression": "TOTALYTD([Total Sales Amount], 'Date'[Date])",
+            "formatString": "\\$#,0;(\\$#,0);\\$#,0"
+          },
+          {
+            "name": "Sales PY",
+            "expression": "CALCULATE([Total Sales Amount], SAMEPERIODLASTYEAR('Date'[Date]))",
+            "formatString": "\\$#,0;(\\$#,0);\\$#,0"
+          },
+          {
+            "name": "Sales by Delivery Date",
+            "expression": "CALCULATE([Total Sales Amount], USERELATIONSHIP('Sales'[Delivery Date Key], 'Date'[Date]))",
+            "formatString": "\\$#,0;(\\$#,0);\\$#,0"
+          }
+        ]
+      },
+      {
+        "name": "Date",
+        "columns": [
+          {
+            "name": "Date",
+            "dataType": "dateTime",
+            "sourceColumn": "Date",
+            "isKey": true,
+            "formatString": "yyyy-mm-dd"
+          },
+          {
+            "name": "Calendar Year",
+            "dataType": "int64",
+            "sourceColumn": "Calendar Year",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Calendar Quarter",
+            "dataType": "string",
+            "sourceColumn": "Calendar Quarter",
+            "sortByColumn": "Calendar Quarter Number"
+          },
+          {
+            "name": "Calendar Quarter Number",
+            "dataType": "int64",
+            "sourceColumn": "Calendar Quarter Number",
+            "isHidden": true,
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Calendar Month Number",
+            "dataType": "int64",
+            "sourceColumn": "Calendar Month Number",
+            "isHidden": true,
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Calendar Month Label",
+            "dataType": "string",
+            "sourceColumn": "Calendar Month Label",
+            "sortByColumn": "Calendar Month Number"
+          },
+          {
+            "name": "Month",
+            "dataType": "string",
+            "sourceColumn": "Month"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Date",
+            "mode": "directQuery",
+            "dataView": "full",
+            "source": {
+              "type": "query",
+              "dataSource": "SqlServer localhostSSAS2022 WideWorldImportersDW",
+              "query": "SELECT [Date], [Calendar Year], [Calendar Quarter], [Calendar Quarter Number], [Calendar Month Number], [Calendar Month Label], [Month] FROM [Cube].[Date]"
+            }
+          }
+        ],
+        "dataCategory": "Time",
+        "hierarchies": [
+          {
+            "name": "Calendar",
+            "levels": [
+              {
+                "name": "Year",
+                "ordinal": 0,
+                "column": "Calendar Year"
+              },
+              {
+                "name": "Quarter",
+                "ordinal": 1,
+                "column": "Calendar Quarter"
+              },
+              {
+                "name": "Month",
+                "ordinal": 2,
+                "column": "Calendar Month Label"
+              },
+              {
+                "name": "Date",
+                "ordinal": 3,
+                "column": "Date"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "City",
+        "columns": [
+          {
+            "name": "City Key",
+            "dataType": "int64",
+            "sourceColumn": "City Key",
+            "isHidden": true,
+            "summarizeBy": "none"
+          },
+          {
+            "name": "City",
+            "dataType": "string",
+            "sourceColumn": "City"
+          },
+          {
+            "name": "State Province",
+            "dataType": "string",
+            "sourceColumn": "State Province"
+          },
+          {
+            "name": "Country",
+            "dataType": "string",
+            "sourceColumn": "Country"
+          },
+          {
+            "name": "Sales Territory",
+            "dataType": "string",
+            "sourceColumn": "Sales Territory"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "City",
+            "mode": "directQuery",
+            "dataView": "full",
+            "source": {
+              "type": "query",
+              "dataSource": "SqlServer localhostSSAS2022 WideWorldImportersDW",
+              "query": "SELECT [City Key], [City], [State Province], [Country], [Sales Territory] FROM [Cube].[City]"
+            }
+          }
+        ],
+        "hierarchies": [
+          {
+            "name": "Geography",
+            "levels": [
+              {
+                "name": "Country",
+                "ordinal": 0,
+                "column": "Country"
+              },
+              {
+                "name": "State Province",
+                "ordinal": 1,
+                "column": "State Province"
+              },
+              {
+                "name": "City",
+                "ordinal": 2,
+                "column": "City"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Customer",
+        "columns": [
+          {
+            "name": "Customer Key",
+            "dataType": "int64",
+            "sourceColumn": "Customer Key",
+            "isHidden": true,
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Customer",
+            "dataType": "string",
+            "sourceColumn": "Customer"
+          },
+          {
+            "name": "Category",
+            "dataType": "string",
+            "sourceColumn": "Category"
+          },
+          {
+            "name": "Buying Group",
+            "dataType": "string",
+            "sourceColumn": "Buying Group"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Customer",
+            "mode": "directQuery",
+            "dataView": "full",
+            "source": {
+              "type": "query",
+              "dataSource": "SqlServer localhostSSAS2022 WideWorldImportersDW",
+              "query": "SELECT [Customer Key], [Customer], [Category], [Buying Group] FROM [Cube].[Customer]"
+            }
+          }
+        ]
+      },
+      {
+        "name": "Stock Item",
+        "columns": [
+          {
+            "name": "Stock Item Key",
+            "dataType": "int64",
+            "sourceColumn": "Stock Item Key",
+            "isHidden": true,
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Stock Item",
+            "dataType": "string",
+            "sourceColumn": "Stock Item"
+          },
+          {
+            "name": "Brand",
+            "dataType": "string",
+            "sourceColumn": "Brand"
+          },
+          {
+            "name": "Color",
+            "dataType": "string",
+            "sourceColumn": "Color"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Stock Item",
+            "mode": "directQuery",
+            "dataView": "full",
+            "source": {
+              "type": "query",
+              "dataSource": "SqlServer localhostSSAS2022 WideWorldImportersDW",
+              "query": "SELECT [Stock Item Key], [Stock Item], [Brand], [Color] FROM [Cube].[Item]"
+            }
+          }
+        ]
+      },
+      {
+        "name": "Salesperson",
+        "columns": [
+          {
+            "name": "Employee Key",
+            "dataType": "int64",
+            "sourceColumn": "Employee Key",
+            "isHidden": true,
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Employee",
+            "dataType": "string",
+            "sourceColumn": "Employee"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Salesperson",
+            "mode": "directQuery",
+            "dataView": "full",
+            "source": {
+              "type": "query",
+              "dataSource": "SqlServer localhostSSAS2022 WideWorldImportersDW",
+              "query": "SELECT [Employee Key], [Employee] FROM [Cube].[Salesperson]"
+            }
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "Sales_City Key",
+        "fromTable": "Sales",
+        "fromColumn": "City Key",
+        "toTable": "City",
+        "toColumn": "City Key"
+      },
+      {
+        "name": "Sales_Customer Key",
+        "fromTable": "Sales",
+        "fromColumn": "Customer Key",
+        "toTable": "Customer",
+        "toColumn": "Customer Key"
+      },
+      {
+        "name": "Sales_Stock Item Key",
+        "fromTable": "Sales",
+        "fromColumn": "Stock Item Key",
+        "toTable": "Stock Item",
+        "toColumn": "Stock Item Key"
+      },
+      {
+        "name": "Sales_Salesperson Key",
+        "fromTable": "Sales",
+        "fromColumn": "Salesperson Key",
+        "toTable": "Salesperson",
+        "toColumn": "Employee Key"
+      },
+      {
+        "name": "Sales_Invoice Date Key",
+        "fromTable": "Sales",
+        "fromColumn": "Invoice Date Key",
+        "toTable": "Date",
+        "toColumn": "Date"
+      },
+      {
+        "name": "Sales_Delivery Date Key",
+        "fromTable": "Sales",
+        "fromColumn": "Delivery Date Key",
+        "toTable": "Date",
+        "toColumn": "Date",
+        "isActive": false
+      }
+    ],
+    "annotations": [
+      {
+        "name": "ClientCompatibilityLevel",
+        "value": "600"
+      }
+    ]
+  },
+  "id": "SemanticModel"
+}

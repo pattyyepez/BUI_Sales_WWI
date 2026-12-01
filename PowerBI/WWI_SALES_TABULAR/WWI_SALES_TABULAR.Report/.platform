@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "WWI_SALES_TABULAR"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "2b66bd0c-8b7d-454a-8d72-e7b95d199438"
+  }
+}

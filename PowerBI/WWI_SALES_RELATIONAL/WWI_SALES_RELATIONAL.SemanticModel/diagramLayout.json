@@ -1,0 +1,96 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 300.20618556701032
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 687.79490931938278,
+            "y": 300.29288587391164
+          },
+          "nodeIndex": "City",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 428.0289928411546
+          },
+          "nodeIndex": "Date",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 5
+        },
+        {
+          "location": {
+            "x": 354.17732569660393,
+            "y": 823.381963972382
+          },
+          "nodeIndex": "Customer",
+          "nodeLineageTag": "8ceb4302-3e9d-4664-a6b9-ab7d90fd0d73",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 594.32722330221759,
+            "y": -21.990879160104669
+          },
+          "nodeIndex": "Employee",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 77.552388997349908,
+            "y": -50
+          },
+          "nodeIndex": "Stock Item",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 4
+        },
+        {
+          "location": {
+            "x": 341.30501996284625,
+            "y": 300.20730295758682
+          },
+          "nodeIndex": "Sale",
+          "nodeLineageTag": "197ea8ab-0559-4680-acb0-519d3d4aa0c3",
+          "size": {
+            "height": 522,
+            "width": 234
+          },
+          "zIndex": 6
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 86.607142857142861,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

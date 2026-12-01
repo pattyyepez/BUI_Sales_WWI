@@ -1,0 +1,1399 @@
+{
+  "name": "SemanticModel",
+  "compatibilityLevel": 1600,
+  "model": {
+    "culture": "en-US",
+    "dataSources": [
+      {
+        "name": "SqlServer localhostSSAS2022 WideWorldImportersDW",
+        "connectionString": "Provider=SQLOLEDB;Data Source=localhost\\SSAS2022;Initial Catalog=WideWorldImportersDW;Integrated Security=SSPI;Persist Security Info=false",
+        "impersonationMode": "impersonateServiceAccount",
+        "annotations": [
+          {
+            "name": "ConnectionEditUISource",
+            "value": "SqlServer"
+          }
+        ]
+      }
+    ],
+    "tables": [
+      {
+        "name": "City",
+        "columns": [
+          {
+            "name": "City Key",
+            "dataType": "int64",
+            "sourceColumn": "City Key",
+            "sourceProviderType": "Integer",
+            "isHidden": true,
+            "summarizeBy": "none"
+          },
+          {
+            "name": "WWI City ID",
+            "dataType": "int64",
+            "sourceColumn": "WWI City ID",
+            "sourceProviderType": "Integer",
+            "isHidden": true,
+            "summarizeBy": "none"
+          },
+          {
+            "name": "City",
+            "dataType": "string",
+            "sourceColumn": "City",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "State Province",
+            "dataType": "string",
+            "sourceColumn": "State Province",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "Country",
+            "dataType": "string",
+            "sourceColumn": "Country",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "Continent",
+            "dataType": "string",
+            "sourceColumn": "Continent",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "Sales Territory",
+            "dataType": "string",
+            "sourceColumn": "Sales Territory",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "Region",
+            "dataType": "string",
+            "sourceColumn": "Region",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "Subregion",
+            "dataType": "string",
+            "sourceColumn": "Subregion",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "Latest Recorded Population",
+            "dataType": "int64",
+            "sourceColumn": "Latest Recorded Population",
+            "sourceProviderType": "BigInt",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Valid From",
+            "dataType": "string",
+            "sourceColumn": "Valid From",
+            "sourceProviderType": "WChar",
+            "isHidden": true
+          },
+          {
+            "name": "Valid To",
+            "dataType": "string",
+            "sourceColumn": "Valid To",
+            "sourceProviderType": "WChar",
+            "isHidden": true
+          },
+          {
+            "name": "Lineage Key",
+            "dataType": "int64",
+            "sourceColumn": "Lineage Key",
+            "sourceProviderType": "Integer",
+            "isHidden": true,
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "City",
+            "dataView": "full",
+            "source": {
+              "type": "query",
+              "query": " \t\t\t\tSELECT [Dimension].[City].*   FROM [Dimension].[City] ",
+              "dataSource": "SqlServer localhostSSAS2022 WideWorldImportersDW"
+            }
+          }
+        ],
+        "hierarchies": [
+          {
+            "name": "Geography",
+            "levels": [
+              {
+                "name": "Continent",
+                "ordinal": 0,
+                "column": "Continent"
+              },
+              {
+                "name": "Country",
+                "ordinal": 1,
+                "column": "Country"
+              },
+              {
+                "name": "State Province",
+                "ordinal": 2,
+                "column": "State Province"
+              },
+              {
+                "name": "City",
+                "ordinal": 3,
+                "column": "City"
+              }
+            ]
+          },
+          {
+            "name": "Sales Region",
+            "levels": [
+              {
+                "name": "Region",
+                "ordinal": 0,
+                "column": "Region"
+              },
+              {
+                "name": "Subregion",
+                "ordinal": 1,
+                "column": "Subregion"
+              },
+              {
+                "name": "Sales Territory",
+                "ordinal": 2,
+                "column": "Sales Territory"
+              },
+              {
+                "name": "State Province",
+                "ordinal": 3,
+                "column": "State Province"
+              },
+              {
+                "name": "City",
+                "ordinal": 4,
+                "column": "City"
+              }
+            ]
+          }
+        ],
+        "annotations": [
+          {
+            "name": "_TM_ExtProp_QueryDefinition",
+            "value": " \t\t\t\tSELECT [Dimension].[City].*   FROM [Dimension].[City] "
+          },
+          {
+            "name": "_TM_ExtProp_DbTableName",
+            "value": "City"
+          },
+          {
+            "name": "_TM_ExtProp_DbSchemaName",
+            "value": "Dimension"
+          }
+        ]
+      },
+      {
+        "name": "Customer",
+        "columns": [
+          {
+            "name": "Customer Key",
+            "dataType": "int64",
+            "sourceColumn": "Customer Key",
+            "sourceProviderType": "Integer",
+            "isHidden": true,
+            "summarizeBy": "none"
+          },
+          {
+            "name": "WWI Customer ID",
+            "dataType": "int64",
+            "sourceColumn": "WWI Customer ID",
+            "sourceProviderType": "Integer",
+            "isHidden": true,
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Customer",
+            "dataType": "string",
+            "sourceColumn": "Customer",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "Bill To Customer",
+            "dataType": "string",
+            "sourceColumn": "Bill To Customer",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "Category",
+            "dataType": "string",
+            "sourceColumn": "Category",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "Buying Group",
+            "dataType": "string",
+            "sourceColumn": "Buying Group",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "Primary Contact",
+            "dataType": "string",
+            "sourceColumn": "Primary Contact",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "Postal Code",
+            "dataType": "string",
+            "sourceColumn": "Postal Code",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "Valid From",
+            "dataType": "string",
+            "sourceColumn": "Valid From",
+            "sourceProviderType": "WChar",
+            "isHidden": true
+          },
+          {
+            "name": "Valid To",
+            "dataType": "string",
+            "sourceColumn": "Valid To",
+            "sourceProviderType": "WChar",
+            "isHidden": true
+          },
+          {
+            "name": "Lineage Key",
+            "dataType": "int64",
+            "sourceColumn": "Lineage Key",
+            "sourceProviderType": "Integer",
+            "isHidden": true,
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Customer",
+            "dataView": "full",
+            "source": {
+              "type": "query",
+              "query": " \t\t\t\tSELECT [Dimension].[Customer].*   FROM [Dimension].[Customer] ",
+              "dataSource": "SqlServer localhostSSAS2022 WideWorldImportersDW"
+            }
+          }
+        ],
+        "hierarchies": [
+          {
+            "name": "Customer Hierarchy",
+            "levels": [
+              {
+                "name": "Category",
+                "ordinal": 0,
+                "column": "Category"
+              },
+              {
+                "name": "Buying Group",
+                "ordinal": 1,
+                "column": "Buying Group"
+              },
+              {
+                "name": "Bill To Customer",
+                "ordinal": 2,
+                "column": "Bill To Customer"
+              },
+              {
+                "name": "Customer",
+                "ordinal": 3,
+                "column": "Customer"
+              }
+            ]
+          }
+        ],
+        "annotations": [
+          {
+            "name": "_TM_ExtProp_QueryDefinition",
+            "value": " \t\t\t\tSELECT [Dimension].[Customer].*   FROM [Dimension].[Customer] "
+          },
+          {
+            "name": "_TM_ExtProp_DbTableName",
+            "value": "Customer"
+          },
+          {
+            "name": "_TM_ExtProp_DbSchemaName",
+            "value": "Dimension"
+          }
+        ]
+      },
+      {
+        "name": "Date",
+        "columns": [
+          {
+            "name": "Date",
+            "dataType": "dateTime",
+            "sourceColumn": "Date",
+            "formatString": "yyyy-mm-dd",
+            "sourceProviderType": "WChar",
+            "isKey": true
+          },
+          {
+            "name": "Day Number",
+            "dataType": "int64",
+            "sourceColumn": "Day Number",
+            "sourceProviderType": "Integer",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Day",
+            "dataType": "string",
+            "sourceColumn": "Day",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "Month",
+            "dataType": "string",
+            "sourceColumn": "Month",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "Short Month",
+            "dataType": "string",
+            "sourceColumn": "Short Month",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "Calendar Month Number",
+            "dataType": "int64",
+            "sourceColumn": "Calendar Month Number",
+            "sourceProviderType": "Integer",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Calendar Month Label",
+            "dataType": "string",
+            "sourceColumn": "Calendar Month Label",
+            "sortByColumn": "Calendar Month Number",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "Calendar Year",
+            "dataType": "int64",
+            "sourceColumn": "Calendar Year",
+            "sourceProviderType": "Integer",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Calendar Year Label",
+            "dataType": "string",
+            "sourceColumn": "Calendar Year Label",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "Fiscal Month Number",
+            "dataType": "int64",
+            "sourceColumn": "Fiscal Month Number",
+            "sourceProviderType": "Integer",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Fiscal Month Label",
+            "dataType": "string",
+            "sourceColumn": "Fiscal Month Label",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "Fiscal Year",
+            "dataType": "int64",
+            "sourceColumn": "Fiscal Year",
+            "sourceProviderType": "Integer",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Fiscal Year Label",
+            "dataType": "string",
+            "sourceColumn": "Fiscal Year Label",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "ISO Week Number",
+            "dataType": "int64",
+            "sourceColumn": "ISO Week Number",
+            "sourceProviderType": "Integer",
+            "summarizeBy": "none"
+          },
+          {
+            "type": "calculated",
+            "name": "Calendar Quarter",
+            "dataType": "string",
+            "isDataTypeInferred": true,
+            "expression": "\"Q\" & ROUNDUP(MONTH('Date'[Date]) / 3, 0)",
+            "description": "Calculated column: calendar quarter (Q1-Q4) for the Calendar hierarchy."
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Date",
+            "dataView": "full",
+            "source": {
+              "type": "query",
+              "query": " \t\t\t\tSELECT [Dimension].[Date].*   FROM [Dimension].[Date] ",
+              "dataSource": "SqlServer localhostSSAS2022 WideWorldImportersDW"
+            }
+          }
+        ],
+        "hierarchies": [
+          {
+            "name": "Calendar",
+            "levels": [
+              {
+                "name": "Calendar Year",
+                "ordinal": 0,
+                "column": "Calendar Year Label"
+              },
+              {
+                "name": "Calendar Quarter",
+                "ordinal": 1,
+                "column": "Calendar Quarter"
+              },
+              {
+                "name": "Calendar Month",
+                "ordinal": 2,
+                "column": "Calendar Month Label"
+              },
+              {
+                "name": "Date",
+                "ordinal": 3,
+                "column": "Date"
+              }
+            ]
+          },
+          {
+            "name": "Fiscal",
+            "levels": [
+              {
+                "name": "Fiscal Year",
+                "ordinal": 0,
+                "column": "Fiscal Year Label"
+              },
+              {
+                "name": "Fiscal Month",
+                "ordinal": 1,
+                "column": "Fiscal Month Label"
+              },
+              {
+                "name": "Date",
+                "ordinal": 2,
+                "column": "Date"
+              }
+            ]
+          }
+        ],
+        "annotations": [
+          {
+            "name": "_TM_ExtProp_QueryDefinition",
+            "value": " \t\t\t\tSELECT [Dimension].[Date].*   FROM [Dimension].[Date] "
+          },
+          {
+            "name": "_TM_ExtProp_DbTableName",
+            "value": "Date"
+          },
+          {
+            "name": "_TM_ExtProp_DbSchemaName",
+            "value": "Dimension"
+          }
+        ],
+        "dataCategory": "Time"
+      },
+      {
+        "name": "Employee",
+        "columns": [
+          {
+            "name": "Employee Key",
+            "dataType": "int64",
+            "sourceColumn": "Employee Key",
+            "sourceProviderType": "Integer",
+            "isHidden": true,
+            "summarizeBy": "none"
+          },
+          {
+            "name": "WWI Employee ID",
+            "dataType": "int64",
+            "sourceColumn": "WWI Employee ID",
+            "sourceProviderType": "Integer",
+            "isHidden": true,
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Employee",
+            "dataType": "string",
+            "sourceColumn": "Employee",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "Preferred Name",
+            "dataType": "string",
+            "sourceColumn": "Preferred Name",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "Is Salesperson",
+            "dataType": "boolean",
+            "sourceColumn": "Is Salesperson",
+            "formatString": "\"TRUE\";\"TRUE\";\"FALSE\"",
+            "sourceProviderType": "Boolean"
+          },
+          {
+            "name": "Valid From",
+            "dataType": "string",
+            "sourceColumn": "Valid From",
+            "sourceProviderType": "WChar",
+            "isHidden": true
+          },
+          {
+            "name": "Valid To",
+            "dataType": "string",
+            "sourceColumn": "Valid To",
+            "sourceProviderType": "WChar",
+            "isHidden": true
+          },
+          {
+            "name": "Lineage Key",
+            "dataType": "int64",
+            "sourceColumn": "Lineage Key",
+            "sourceProviderType": "Integer",
+            "isHidden": true,
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Employee",
+            "dataView": "full",
+            "source": {
+              "type": "query",
+              "query": " \t\t\t\tSELECT [Dimension].[Employee].*   FROM [Dimension].[Employee] ",
+              "dataSource": "SqlServer localhostSSAS2022 WideWorldImportersDW"
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "_TM_ExtProp_QueryDefinition",
+            "value": " \t\t\t\tSELECT [Dimension].[Employee].*   FROM [Dimension].[Employee] "
+          },
+          {
+            "name": "_TM_ExtProp_DbTableName",
+            "value": "Employee"
+          },
+          {
+            "name": "_TM_ExtProp_DbSchemaName",
+            "value": "Dimension"
+          }
+        ]
+      },
+      {
+        "name": "Stock Item",
+        "columns": [
+          {
+            "name": "Stock Item Key",
+            "dataType": "int64",
+            "sourceColumn": "Stock Item Key",
+            "sourceProviderType": "Integer",
+            "isHidden": true,
+            "summarizeBy": "none"
+          },
+          {
+            "name": "WWI Stock Item ID",
+            "dataType": "int64",
+            "sourceColumn": "WWI Stock Item ID",
+            "sourceProviderType": "Integer",
+            "isHidden": true,
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Stock Item",
+            "dataType": "string",
+            "sourceColumn": "Stock Item",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "Color",
+            "dataType": "string",
+            "sourceColumn": "Color",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "Selling Package",
+            "dataType": "string",
+            "sourceColumn": "Selling Package",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "Buying Package",
+            "dataType": "string",
+            "sourceColumn": "Buying Package",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "Brand",
+            "dataType": "string",
+            "sourceColumn": "Brand",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "Size",
+            "dataType": "string",
+            "sourceColumn": "Size",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "Lead Time Days",
+            "dataType": "int64",
+            "sourceColumn": "Lead Time Days",
+            "sourceProviderType": "Integer",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Quantity Per Outer",
+            "dataType": "int64",
+            "sourceColumn": "Quantity Per Outer",
+            "sourceProviderType": "Integer",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Is Chiller Stock",
+            "dataType": "boolean",
+            "sourceColumn": "Is Chiller Stock",
+            "formatString": "\"TRUE\";\"TRUE\";\"FALSE\"",
+            "sourceProviderType": "Boolean"
+          },
+          {
+            "name": "Barcode",
+            "dataType": "string",
+            "sourceColumn": "Barcode",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "Tax Rate",
+            "dataType": "double",
+            "sourceColumn": "Tax Rate",
+            "sourceProviderType": "Numeric",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Unit Price",
+            "dataType": "double",
+            "sourceColumn": "Unit Price",
+            "sourceProviderType": "Numeric",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Recommended Retail Price",
+            "dataType": "double",
+            "sourceColumn": "Recommended Retail Price",
+            "sourceProviderType": "Numeric",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Typical Weight Per Unit",
+            "dataType": "double",
+            "sourceColumn": "Typical Weight Per Unit",
+            "sourceProviderType": "Numeric",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Valid From",
+            "dataType": "string",
+            "sourceColumn": "Valid From",
+            "sourceProviderType": "WChar",
+            "isHidden": true
+          },
+          {
+            "name": "Valid To",
+            "dataType": "string",
+            "sourceColumn": "Valid To",
+            "sourceProviderType": "WChar",
+            "isHidden": true
+          },
+          {
+            "name": "Lineage Key",
+            "dataType": "int64",
+            "sourceColumn": "Lineage Key",
+            "sourceProviderType": "Integer",
+            "isHidden": true,
+            "summarizeBy": "none"
+          },
+          {
+            "type": "calculated",
+            "name": "Price Band",
+            "dataType": "string",
+            "isDataTypeInferred": true,
+            "expression": "SWITCH(TRUE(), 'Stock Item'[Unit Price] < 10, \"Low (< $10)\", 'Stock Item'[Unit Price] < 50, \"Medium ($10-50)\", \"High (>= $50)\")",
+            "description": "Calculated column: price band of the stock item (SWITCH on Unit Price)."
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Stock Item",
+            "dataView": "full",
+            "source": {
+              "type": "query",
+              "query": " \t\t\t\tSELECT [Dimension].[Stock Item].*   FROM [Dimension].[Stock Item] ",
+              "dataSource": "SqlServer localhostSSAS2022 WideWorldImportersDW"
+            }
+          }
+        ],
+        "hierarchies": [
+          {
+            "name": "Item Brand",
+            "levels": [
+              {
+                "name": "Brand",
+                "ordinal": 0,
+                "column": "Brand"
+              },
+              {
+                "name": "Stock Item",
+                "ordinal": 1,
+                "column": "Stock Item"
+              }
+            ]
+          }
+        ],
+        "annotations": [
+          {
+            "name": "_TM_ExtProp_QueryDefinition",
+            "value": " \t\t\t\tSELECT [Dimension].[Stock Item].*   FROM [Dimension].[Stock Item] "
+          },
+          {
+            "name": "_TM_ExtProp_DbTableName",
+            "value": "Stock Item"
+          },
+          {
+            "name": "_TM_ExtProp_DbSchemaName",
+            "value": "Dimension"
+          }
+        ]
+      },
+      {
+        "name": "Sale",
+        "columns": [
+          {
+            "name": "Sale Key",
+            "dataType": "int64",
+            "sourceColumn": "Sale Key",
+            "sourceProviderType": "BigInt",
+            "isHidden": true,
+            "summarizeBy": "none"
+          },
+          {
+            "name": "City Key",
+            "dataType": "int64",
+            "sourceColumn": "City Key",
+            "sourceProviderType": "Integer",
+            "isHidden": true,
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Customer Key",
+            "dataType": "int64",
+            "sourceColumn": "Customer Key",
+            "sourceProviderType": "Integer",
+            "isHidden": true,
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Bill To Customer Key",
+            "dataType": "int64",
+            "sourceColumn": "Bill To Customer Key",
+            "sourceProviderType": "Integer",
+            "isHidden": true,
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Stock Item Key",
+            "dataType": "int64",
+            "sourceColumn": "Stock Item Key",
+            "sourceProviderType": "Integer",
+            "isHidden": true,
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Invoice Date Key",
+            "dataType": "dateTime",
+            "sourceColumn": "Invoice Date Key",
+            "formatString": "yyyy-mm-dd",
+            "sourceProviderType": "WChar",
+            "isHidden": true
+          },
+          {
+            "name": "Delivery Date Key",
+            "dataType": "dateTime",
+            "sourceColumn": "Delivery Date Key",
+            "formatString": "yyyy-mm-dd",
+            "isHidden": true
+          },
+          {
+            "name": "Salesperson Key",
+            "dataType": "int64",
+            "sourceColumn": "Salesperson Key",
+            "sourceProviderType": "Integer",
+            "isHidden": true,
+            "summarizeBy": "none"
+          },
+          {
+            "name": "WWI Invoice ID",
+            "dataType": "int64",
+            "sourceColumn": "WWI Invoice ID",
+            "sourceProviderType": "Integer",
+            "isHidden": true,
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Description",
+            "dataType": "string",
+            "sourceColumn": "Description",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "Package",
+            "dataType": "string",
+            "sourceColumn": "Package",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "Quantity",
+            "dataType": "int64",
+            "sourceColumn": "Quantity",
+            "sourceProviderType": "Integer",
+            "isHidden": true,
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Unit Price",
+            "dataType": "double",
+            "sourceColumn": "Unit Price",
+            "sourceProviderType": "Numeric",
+            "isHidden": true,
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Tax Rate",
+            "dataType": "double",
+            "sourceColumn": "Tax Rate",
+            "sourceProviderType": "Numeric",
+            "isHidden": true,
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Total Excluding Tax",
+            "dataType": "double",
+            "sourceColumn": "Total Excluding Tax",
+            "sourceProviderType": "Numeric",
+            "isHidden": true,
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Tax Amount",
+            "dataType": "double",
+            "sourceColumn": "Tax Amount",
+            "sourceProviderType": "Numeric",
+            "isHidden": true,
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Profit",
+            "dataType": "double",
+            "sourceColumn": "Profit",
+            "sourceProviderType": "Numeric",
+            "isHidden": true,
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Total Including Tax",
+            "dataType": "double",
+            "sourceColumn": "Total Including Tax",
+            "sourceProviderType": "Numeric",
+            "isHidden": true,
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Total Dry Items",
+            "dataType": "int64",
+            "sourceColumn": "Total Dry Items",
+            "sourceProviderType": "Integer",
+            "isHidden": true,
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Total Chiller Items",
+            "dataType": "int64",
+            "sourceColumn": "Total Chiller Items",
+            "sourceProviderType": "Integer",
+            "isHidden": true,
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Lineage Key",
+            "dataType": "int64",
+            "sourceColumn": "Lineage Key",
+            "sourceProviderType": "Integer",
+            "isHidden": true,
+            "summarizeBy": "none"
+          },
+          {
+            "type": "calculated",
+            "name": "Profit Status",
+            "dataType": "string",
+            "isDataTypeInferred": true,
+            "expression": "IF('Sale'[Profit] < 0, \"Loss\", \"Profit\")",
+            "description": "Calculated column: marks invoice lines sold at a loss."
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Sale - History (before 2015)",
+            "dataView": "full",
+            "source": {
+              "type": "query",
+              "query": "SELECT [Fact].[Sale].* FROM [Fact].[Sale] WHERE [Invoice Date Key] < '20150101'",
+              "dataSource": "SqlServer localhostSSAS2022 WideWorldImportersDW"
+            }
+          },
+          {
+            "name": "Sale - Current (2015 onwards)",
+            "dataView": "full",
+            "source": {
+              "type": "query",
+              "query": "SELECT [Fact].[Sale].* FROM [Fact].[Sale] WHERE [Invoice Date Key] >= '20150101'",
+              "dataSource": "SqlServer localhostSSAS2022 WideWorldImportersDW"
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Total Sales Amount",
+            "expression": "SUM('Sale'[Total Excluding Tax])",
+            "formatString": "\\$#,0;(\\$#,0);\\$#,0",
+            "displayFolder": "Sales",
+            "description": "Sales revenue excluding tax."
+          },
+          {
+            "name": "Total Profit",
+            "expression": "SUM('Sale'[Profit])",
+            "formatString": "\\$#,0;(\\$#,0);\\$#,0",
+            "displayFolder": "Profitability",
+            "description": "Sum of the profit on each invoice line."
+          },
+          {
+            "name": "Margin %",
+            "expression": "DIVIDE([Total Profit], [Total Sales Amount])",
+            "formatString": "0.00 %;-0.00 %;0.00 %",
+            "kpi": {
+              "targetExpression": "'Sale'[Profit Margin Target]",
+              "targetFormatString": "0.00 %;-0.00 %;0.00 %",
+              "statusGraphic": "Traffic Light - Single",
+              "statusExpression": [
+                "var x='Sale'[Margin %]/'Sale'[_Margin % Goal] return",
+                "            if(ISBLANK(x),BLANK(),",
+                "                    If(x<0.8,-1,",
+                "\t                If(x<1,0,1)",
+                "                )",
+                "            )",
+                "            "
+              ],
+              "annotations": [
+                {
+                  "name": "GoalType",
+                  "value": "Measure"
+                },
+                {
+                  "name": "KpiStatusType",
+                  "value": "Linear"
+                },
+                {
+                  "name": "KpiThresholdType",
+                  "value": "Percentage"
+                },
+                {
+                  "name": "KpiThresholdOrdering",
+                  "value": "Ascending"
+                },
+                {
+                  "name": "KpiThresholdCount",
+                  "value": "2"
+                },
+                {
+                  "name": "KpiThreshold_0",
+                  "value": "80"
+                },
+                {
+                  "name": "KpiThreshold_1",
+                  "value": "100"
+                }
+              ]
+            },
+            "displayFolder": "Profitability",
+            "description": "Profit as a share of sales. Non-additive, recalculated with DIVIDE. KPI target: Profit Margin Target."
+          },
+          {
+            "name": "Total Quantity",
+            "expression": "SUM('Sale'[Quantity])",
+            "formatString": "#,0",
+            "displayFolder": "Sales",
+            "description": "Units sold."
+          },
+          {
+            "name": "Invoice Count",
+            "expression": "DISTINCTCOUNT('Sale'[WWI Invoice ID])",
+            "formatString": "#,0",
+            "displayFolder": "Sales",
+            "description": "Distinct invoices (one invoice has several lines)."
+          },
+          {
+            "name": "Average Invoice Value",
+            "expression": "DIVIDE([Total Sales Amount], [Invoice Count])",
+            "formatString": "\\$#,0.00;(\\$#,0.00);\\$#,0.00",
+            "displayFolder": "Sales",
+            "description": "Average sales per invoice. Rounding is done by the format string."
+          },
+          {
+            "name": "Sales YTD",
+            "expression": "TOTALYTD([Total Sales Amount], 'Date'[Date])",
+            "formatString": "\\$#,0;(\\$#,0);\\$#,0",
+            "displayFolder": "Time Intelligence",
+            "description": "Year-to-date sales."
+          },
+          {
+            "name": "Sales PY",
+            "expression": "VAR LastSaleDate = CALCULATE(MAX('Sale'[Invoice Date Key]), ALL('Sale'))\nVAR ComparableDates = FILTER(VALUES('Date'[Date]), 'Date'[Date] <= LastSaleDate)\nRETURN CALCULATE([Total Sales Amount], SAMEPERIODLASTYEAR(ComparableDates))",
+            "formatString": "\\$#,0;(\\$#,0);\\$#,0",
+            "displayFolder": "Time Intelligence",
+            "description": "Sales in the same period of the previous year. Only dates up to the last invoice date are shifted, so a partial year (2016: Jan-May) is compared with the same months of the previous year."
+          },
+          {
+            "name": "Sales YoY %",
+            "expression": "DIVIDE([Total Sales Amount] - [Sales PY], [Sales PY])",
+            "formatString": "0.00 %;-0.00 %;0.00 %",
+            "kpi": {
+              "targetExpression": "'Sale'[Sales Growth Target]",
+              "targetFormatString": "0.00 %;-0.00 %;0.00 %",
+              "statusGraphic": "Traffic Light - Single",
+              "statusExpression": [
+                "var x='Sale'[Sales YoY %]/'Sale'[_Sales YoY % Goal] return",
+                "            if(ISBLANK(x),BLANK(),",
+                "                    If(x<0.5,-1,",
+                "\t                If(x<1,0,1)",
+                "                )",
+                "            )",
+                "            "
+              ],
+              "annotations": [
+                {
+                  "name": "GoalType",
+                  "value": "Measure"
+                },
+                {
+                  "name": "KpiStatusType",
+                  "value": "Linear"
+                },
+                {
+                  "name": "KpiThresholdType",
+                  "value": "Percentage"
+                },
+                {
+                  "name": "KpiThresholdOrdering",
+                  "value": "Ascending"
+                },
+                {
+                  "name": "KpiThresholdCount",
+                  "value": "2"
+                },
+                {
+                  "name": "KpiThreshold_0",
+                  "value": "50"
+                },
+                {
+                  "name": "KpiThreshold_1",
+                  "value": "100"
+                }
+              ]
+            },
+            "displayFolder": "Time Intelligence",
+            "description": "Growth versus the same period of the previous year. KPI target: Sales Growth Target."
+          },
+          {
+            "name": "Sales Growth Target",
+            "expression": "0.10",
+            "formatString": "0 %",
+            "displayFolder": "Targets",
+            "description": "Project-defined target: 10 % sales growth (not an official WWI target)."
+          },
+          {
+            "name": "Profit Margin Target",
+            "expression": "0.45",
+            "formatString": "0 %",
+            "displayFolder": "Targets",
+            "description": "Project-defined target: 45 % profit margin (not an official WWI target)."
+          },
+          {
+            "name": "Sales PY YTD",
+            "expression": "VAR LastSaleDate = CALCULATE(MAX('Sale'[Invoice Date Key]), ALL('Sale'))\nVAR YTDDates = FILTER(DATESYTD('Date'[Date]), 'Date'[Date] <= LastSaleDate)\nRETURN CALCULATE([Total Sales Amount], SAMEPERIODLASTYEAR(YTDDates))",
+            "formatString": "\\$#,0;(\\$#,0);\\$#,0",
+            "displayFolder": "Time Intelligence",
+            "description": "Year-to-date sales of the previous year for the same days as the current year-to-date."
+          },
+          {
+            "name": "Sales YTD YoY %",
+            "expression": "DIVIDE([Sales YTD] - [Sales PY YTD], [Sales PY YTD])",
+            "formatString": "0.00 %;-0.00 %;0.00 %",
+            "displayFolder": "Time Intelligence",
+            "description": "Year-to-date growth versus the same days of the previous year."
+          },
+          {
+            "name": "Profit YTD",
+            "expression": "TOTALYTD([Total Profit], 'Date'[Date])",
+            "formatString": "\\$#,0;(\\$#,0);\\$#,0",
+            "displayFolder": "Time Intelligence",
+            "description": "Year-to-date profit."
+          },
+          {
+            "name": "Margin YTD %",
+            "expression": "DIVIDE([Profit YTD], [Sales YTD])",
+            "formatString": "0.00 %;-0.00 %;0.00 %",
+            "displayFolder": "Time Intelligence",
+            "description": "Year-to-date profit margin."
+          },
+          {
+            "name": "Sales by Delivery Date",
+            "expression": "CALCULATE([Total Sales Amount], USERELATIONSHIP('Sale'[Delivery Date Key], 'Date'[Date]))",
+            "formatString": "\\$#,0;(\\$#,0);\\$#,0",
+            "displayFolder": "Sales",
+            "description": "Sales analysed by delivery date instead of invoice date (role-playing Date dimension, inactive relationship)."
+          },
+          {
+            "name": "Loss Amount",
+            "expression": "SUMX(FILTER('Sale', 'Sale'[Profit] < 0), 'Sale'[Profit])",
+            "formatString": "\\$#,0;(\\$#,0);\\$#,0",
+            "displayFolder": "Profitability",
+            "description": "Iterator: SUMX over the sales lines filtered to lines with negative profit (sold below cost)."
+          },
+          {
+            "name": "Average Sales per Customer",
+            "expression": "AVERAGEX(VALUES('Customer'[Customer]), [Total Sales Amount])",
+            "formatString": "\\$#,0;(\\$#,0);\\$#,0",
+            "displayFolder": "Sales",
+            "description": "Iterator: AVERAGEX over customers - average sales per customer in the current filter context."
+          },
+          {
+            "name": "% of Total Sales",
+            "expression": "DIVIDE([Total Sales Amount], CALCULATE([Total Sales Amount], ALL('City'), ALL('Customer'), ALL('Stock Item'), ALL('Employee')))",
+            "formatString": "0.00 %;-0.00 %;0.00 %",
+            "displayFolder": "Sales",
+            "description": "CALCULATE + ALL: share of total sales of the period. Removes filters on territory, customer, product and salesperson, keeps the date filter."
+          }
+        ],
+        "annotations": [
+          {
+            "name": "_TM_ExtProp_QueryDefinition",
+            "value": " \t\t\t\tSELECT [Fact].[Sale].*   FROM [Fact].[Sale] "
+          },
+          {
+            "name": "_TM_ExtProp_DbTableName",
+            "value": "Sale"
+          },
+          {
+            "name": "_TM_ExtProp_DbSchemaName",
+            "value": "Fact"
+          }
+        ]
+      },
+      {
+        "name": "Time Intelligence",
+        "calculationGroup": {
+          "precedence": 10,
+          "calculationItems": [
+            {
+              "name": "Current",
+              "ordinal": 0,
+              "expression": "SELECTEDMEASURE()"
+            },
+            {
+              "name": "YTD",
+              "ordinal": 1,
+              "expression": "CALCULATE(SELECTEDMEASURE(), DATESYTD('Date'[Date]))"
+            },
+            {
+              "name": "PY",
+              "ordinal": 2,
+              "expression": "CALCULATE(SELECTEDMEASURE(), SAMEPERIODLASTYEAR('Date'[Date]))"
+            },
+            {
+              "name": "YoY %",
+              "ordinal": 3,
+              "expression": "VAR CurrentValue = SELECTEDMEASURE()\nVAR PreviousValue = CALCULATE(SELECTEDMEASURE(), SAMEPERIODLASTYEAR('Date'[Date]))\nRETURN DIVIDE(CurrentValue - PreviousValue, PreviousValue)",
+              "formatStringDefinition": {
+                "expression": "\"0.00 %\""
+              }
+            }
+          ]
+        },
+        "columns": [
+          {
+            "name": "Time Calculation",
+            "dataType": "string",
+            "sourceColumn": "Name",
+            "sortByColumn": "Ordinal"
+          },
+          {
+            "name": "Ordinal",
+            "dataType": "int64",
+            "sourceColumn": "Ordinal",
+            "isHidden": true,
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Time Intelligence",
+            "mode": "import",
+            "source": {
+              "type": "calculationGroup"
+            }
+          }
+        ]
+      },
+      {
+        "name": "Delivery Date",
+        "description": "Calculated table: role-playing copy of Date for analysing sales by delivery date.",
+        "columns": [
+          {
+            "type": "calculatedTableColumn",
+            "name": "Delivery Date",
+            "dataType": "dateTime",
+            "isNameInferred": false,
+            "isDataTypeInferred": true,
+            "sourceColumn": "[Delivery Date]",
+            "formatString": "yyyy-mm-dd"
+          },
+          {
+            "type": "calculatedTableColumn",
+            "name": "Delivery Year",
+            "dataType": "int64",
+            "isNameInferred": false,
+            "isDataTypeInferred": true,
+            "sourceColumn": "[Delivery Year]",
+            "summarizeBy": "none"
+          },
+          {
+            "type": "calculatedTableColumn",
+            "name": "Delivery Month",
+            "dataType": "string",
+            "isNameInferred": false,
+            "isDataTypeInferred": true,
+            "sourceColumn": "[Delivery Month]",
+            "sortByColumn": "Delivery Month Number"
+          },
+          {
+            "type": "calculatedTableColumn",
+            "name": "Delivery Month Number",
+            "dataType": "int64",
+            "isNameInferred": false,
+            "isDataTypeInferred": true,
+            "sourceColumn": "[Delivery Month Number]",
+            "isHidden": true,
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Delivery Date",
+            "source": {
+              "type": "calculated",
+              "expression": "SELECTCOLUMNS('Date', \"Delivery Date\", 'Date'[Date], \"Delivery Year\", 'Date'[Calendar Year], \"Delivery Month\", 'Date'[Calendar Month Label], \"Delivery Month Number\", 'Date'[Calendar Month Number])"
+            }
+          }
+        ],
+        "hierarchies": [
+          {
+            "name": "Delivery Calendar",
+            "levels": [
+              {
+                "name": "Delivery Year",
+                "ordinal": 0,
+                "column": "Delivery Year"
+              },
+              {
+                "name": "Delivery Month",
+                "ordinal": 1,
+                "column": "Delivery Month"
+              },
+              {
+                "name": "Delivery Date",
+                "ordinal": 2,
+                "column": "Delivery Date"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "e14d7e38-1b7c-4e86-a5f7-920f54c831a0",
+        "fromTable": "Sale",
+        "fromColumn": "City Key",
+        "toTable": "City",
+        "toColumn": "City Key"
+      },
+      {
+        "name": "0cd0ce8c-6c7c-42e0-bb96-e819ca307967",
+        "fromTable": "Sale",
+        "fromColumn": "Customer Key",
+        "toTable": "Customer",
+        "toColumn": "Customer Key"
+      },
+      {
+        "name": "224405bc-59a8-4c77-93f7-864a901ab880",
+        "fromTable": "Sale",
+        "fromColumn": "Invoice Date Key",
+        "toTable": "Date",
+        "toColumn": "Date"
+      },
+      {
+        "name": "0587d123-0788-4781-ae72-646e4bbecd6d",
+        "fromTable": "Sale",
+        "fromColumn": "Salesperson Key",
+        "toTable": "Employee",
+        "toColumn": "Employee Key"
+      },
+      {
+        "name": "f9c6eff4-872b-4705-b28a-821cb889138b",
+        "fromTable": "Sale",
+        "fromColumn": "Stock Item Key",
+        "toTable": "Stock Item",
+        "toColumn": "Stock Item Key"
+      },
+      {
+        "name": "Sale_DeliveryDate_Date_inactive",
+        "fromTable": "Sale",
+        "fromColumn": "Delivery Date Key",
+        "toTable": "Date",
+        "toColumn": "Date",
+        "isActive": false
+      },
+      {
+        "name": "Sale_DeliveryDate_calculated_table",
+        "fromTable": "Sale",
+        "fromColumn": "Delivery Date Key",
+        "toTable": "Delivery Date",
+        "toColumn": "Delivery Date"
+      }
+    ],
+    "annotations": [
+      {
+        "name": "ClientCompatibilityLevel",
+        "value": "400"
+      }
+    ],
+    "discourageImplicitMeasures": true
+  },
+  "id": "SemanticModel"
+}

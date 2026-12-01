@@ -1,0 +1,86 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.0.0/schema.json",
+  "name": "5a549be4ddbd6f4a7002",
+  "displayName": "Sales Performance Overview",
+  "displayOption": "FitToPage",
+  "height": 900,
+  "width": 1600,
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#EAF0F5'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visualInteractions": [
+    {
+      "source": "2f4a8d1c7b9e3056a012",
+      "target": "9f40c1d7a862e35b4c10",
+      "type": "DataFilter"
+    },
+    {
+      "source": "2f4a8d1c7b9e3056a012",
+      "target": "5d2f8a1c9e6b3047f215",
+      "type": "DataFilter"
+    },
+    {
+      "source": "2f4a8d1c7b9e3056a012",
+      "target": "c01a4e7b9f326d58a104",
+      "type": "DataFilter"
+    },
+    {
+      "source": "2f4a8d1c7b9e3056a012",
+      "target": "7b65a2d0e9184f3c6a27",
+      "type": "DataFilter"
+    },
+    {
+      "source": "2f4a8d1c7b9e3056a012",
+      "target": "d43c09e75a1b826f4c10",
+      "type": "DataFilter"
+    },
+    {
+      "source": "2f4a8d1c7b9e3056a012",
+      "target": "e0f186ba9af46f801941",
+      "type": "DataFilter"
+    },
+    {
+      "source": "2f4a8d1c7b9e3056a012",
+      "target": "9fa60dcefd2f4634ad3c",
+      "type": "DataFilter"
+    },
+    {
+      "source": "2f4a8d1c7b9e3056a012",
+      "target": "055bbc14632241835e42",
+      "type": "DataFilter"
+    },
+    {
+      "source": "2f4a8d1c7b9e3056a012",
+      "target": "f08b60836c34e351eb9c",
+      "type": "DataFilter"
+    },
+    {
+      "source": "2f4a8d1c7b9e3056a012",
+      "target": "7b4d58336fcebe1311d3",
+      "type": "DataFilter"
+    }
+  ]
+}

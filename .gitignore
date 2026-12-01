@@ -1,0 +1,11 @@
+# Power BI local files
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+# Visual Studio / SSAS build output
+bin/
+obj/
+.vs/
+*.user
+*.abf
+# Office temp files
+~$*

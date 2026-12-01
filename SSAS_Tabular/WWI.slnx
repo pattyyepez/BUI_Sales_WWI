@@ -1,0 +1,15 @@
+<Solution>
+  <Configurations>
+    <BuildType Name="Development" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="WWI_Tabular/WWI_Tabular.smproj" Type="6870e480-7721-4708-bfb8-9ae898aa21b3" Id="8ce414bb-95b2-4c99-9e03-51ba72086e22">
+    <Deploy />
+  </Project>
+  <Project Path="WWI_Tabular_Transactional/WWI_Tabular_Transactional.smproj" Type="6870e480-7721-4708-bfb8-9ae898aa21b3" Id="9f0911e8-2398-429d-86a8-c216e08f2bd6">
+    <Deploy />
+  </Project>
+  <Project Path="WWI_Tabular_DirectQuery/WWI_Tabular_DirectQuery.smproj" Type="6870e480-7721-4708-bfb8-9ae898aa21b3" Id="850517f1-48e1-4644-b996-a0f240e89a37">
+    <Deploy />
+  </Project>
+</Solution>
