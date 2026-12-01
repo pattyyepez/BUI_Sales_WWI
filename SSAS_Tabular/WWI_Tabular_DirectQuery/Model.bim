@@ -165,11 +165,6 @@
             "name": "Sales PY",
             "expression": "CALCULATE([Total Sales Amount], SAMEPERIODLASTYEAR('Date'[Date]))",
             "formatString": "\\$#,0;(\\$#,0);\\$#,0"
-          },
-          {
-            "name": "Sales by Delivery Date",
-            "expression": "CALCULATE([Total Sales Amount], USERELATIONSHIP('Sales'[Delivery Date Key], 'Date'[Date]))",
-            "formatString": "\\$#,0;(\\$#,0);\\$#,0"
           }
         ]
       },
@@ -471,14 +466,6 @@
         "fromColumn": "Invoice Date Key",
         "toTable": "Date",
         "toColumn": "Date"
-      },
-      {
-        "name": "Sales_Delivery Date Key",
-        "fromTable": "Sales",
-        "fromColumn": "Delivery Date Key",
-        "toTable": "Date",
-        "toColumn": "Date",
-        "isActive": false
       }
     ],
     "annotations": [
